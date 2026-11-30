@@ -17,7 +17,7 @@ Push to GitHub: the Actions workflow builds the VST3 and runs the DSP tests.
 Download the `BassSaucener-VST3` artifact, copy `Bass Saucener.vst3` into
 `C:\Program Files\Common Files\VST3`, then rescan plugins in FL Studio.
 
-Local build: `cmake -B build -G "Visual Studio 17 2022" -A x64` then
+Local build: `cmake -B build -A x64` then
 `cmake --build build --config Release`.
 
 DSP tests only (any compiler): `g++ -std=c++17 -O1 tests/test_dsp.cpp -o dsp_tests && ./dsp_tests`
