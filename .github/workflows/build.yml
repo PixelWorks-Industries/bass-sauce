@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DSAUCENER_BUILD_TESTS=ON
+
+      - name: Build plugin
+        run: cmake --build build --config Release --target BassSaucener_VST3 BassSaucener_Standalone
+
+      - name: Build and run DSP tests
+        run: |
+          cmake --build build --config Release --target dsp_tests
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: BassSaucener-VST3
+          path: build/BassSaucener_artefacts/Release/VST3/
